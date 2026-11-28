@@ -326,9 +326,12 @@ class Alignment extends InputFile<AlignmentOwner> {
     this.modeltestLoading = false;
     // For raxml-ng
     let model = raxmlNG.split( '+' )[0];
-    // Two models have different names in modeltest-ng and raxml-ng
+    // Some models have different names in modeltest-ng and raxml-ng
     model = model.replace( 'TrN', 'TN93' );
     model = model.replace( 'TPM1', 'K81' );
+    // modeltest-ng TIMn estimates frequencies (raxml-ng TIMnuf); TIMnef uses equal ones (raxml-ng TIMn)
+    model = model.replace( /^TIM(\d)$/, 'TIM$1uf' );
+    model = model.replace( /^TIM(\d)ef$/, 'TIM$1' );
     this.substitutionModel.setValue( model );
     const frequencies = raxmlNG.match( /\+F[O|E]?/ );
     if ( frequencies ) {
