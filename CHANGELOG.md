@@ -22,7 +22,16 @@ in case of vulnerabilities.
 ### Added
 - Added support for species tree from gene trees inference using ASTRAL
 ## [Unreleased] - YYYY-MM-DD
-
+### Added
+- Confirmation before closing a window with a run in progress
+### Changed
+- Modernized the app's build tooling and codebase, with performance and security updates
+- In-app GitHub error reports include more details for diagnosis
+### Fixed
+- Clear error messages when an alignment file is missing, when RAxML rejects the alignment content, or when the output file cannot be written
+- Error when writing the _modified alignment if a parent folder contains the alignment's name
+- Error when starting the app offline while checking for updates
+- Error when clicking the Dock icon while the app is still starting on macOS
 ## [2.0.18] - 2026-11-10
 ### Changed
 - Performance and security updates
