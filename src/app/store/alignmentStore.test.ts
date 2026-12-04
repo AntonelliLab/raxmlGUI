@@ -554,6 +554,11 @@ describe( 'Alignment setModelFromString', () => {
     expect( alignment.substitutionModel.value ).toBe( 'K81' );
   } );
 
+  it( 'maps the TIM models by their frequencies', () => {
+    expect( apply( { raxml: 'GTRGAMMA', extraFlag: '', raxmlNG: 'TIM2ef+G4' } ).alignment.substitutionModel.value ).toBe( 'TIM2' );
+    expect( apply( { raxml: 'GTRGAMMAX', extraFlag: '', raxmlNG: 'TIM3+G4' } ).alignment.substitutionModel.value ).toBe( 'TIM3uf' );
+  } );
+
   it( 'reads the raxml flags F, X, invariant sites and rate', () => {
     const f = apply( { raxml: 'GTRGAMMAIF', extraFlag: '', raxmlNG: 'GTR' } );
     expect( f.run.baseFrequencies.value ).toBe( 'F' );
